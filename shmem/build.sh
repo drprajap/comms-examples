@@ -1,9 +1,9 @@
-export SCRIPT_DIR=../Triton-distributed/shmem/rocshmem_bind
+export SCRIPT_DIR=../../TD/Triton-distributed/shmem/rocshmem_bind
 echo $SCRIPT_DIR
 export ROCSHMEM_INSTALL_DIR=${ROCSHMEM_INSTALL_DIR:-${SCRIPT_DIR}/rocshmem_build/install}
 export ROCSHMEM_SRC=${ROCSHMEM_SRC:-${SCRIPT_DIR}/../../3rdparty/rocSHMEM}
 export ROCM_PATH=/opt/rocm-6.4.0
-export OMPI_DIR=${OMPI_DIR:-${SCRIPT_DIR}/ompi_build/install/ompi}
+export OMPI_DIR="/opt/ompi_build/install/ompi"
 #  --no-gpu-bundle-output --cuda-device-only -O3 \
 #  -D__HIP_PLATFORM_AMD__=1 -D__HIP_PLATFORM_HCC__=1 -fcolor-diagnostics \
 #  -fno-crash-diagnostics -mno-tgsplit \

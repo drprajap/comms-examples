@@ -22,30 +22,34 @@ __global__ void add(int *destination) {
   int npes = rocshmem_n_pes();
   int peer = (mype + 1) % npes;
 
-  rocshmem_int_p(destination, mype, peer);
+  rocshmem_int_p(destination, mype+100, peer);
 }
 int main(int argc, char **argv) {
   int nelem = 256;
   int msg;
-  int rank = rocshmem_my_pe();
-  int ndevices, my_device = 0;
-  CHECK_HIP(hipGetDeviceCount(&ndevices));
-  my_device = rank % ndevices;
-  CHECK_HIP(hipSetDevice(my_device));
 
   rocshmem_init();
+  std::cout << "\n rocshmem init done!\n";
 
-  int *dest = (int *)rocshmem_malloc(sizeof(int));
-  std::cout << "\n malloc done! \ndest: " << dest;
-  int threadsPerBlock = 256;
+  // int rank = rocshmem_my_pe();
+  // int ndevices, my_device = 0;
+  // CHECK_HIP(hipGetDeviceCount(&ndevices));
+  // std::cout << "\n rank: " << rank << " \t  ndevices: " << ndevices;
+  // my_device = rank % ndevices;
+  // CHECK_HIP(hipSetDevice(my_device));
+
+
+  // int *dest = (int *)rocshmem_malloc(sizeof(int));
+  // std::cout << "\n malloc done! \ndest: " << dest;
+  // int threadsPerBlock = 256;
+  // // add<<<dim3(1), dim3(threadsPerBlock), 0, 0>>>(dest);
   // add<<<dim3(1), dim3(threadsPerBlock), 0, 0>>>(dest);
-  add<<<dim3(1), dim3(threadsPerBlock), 0, 0>>>(dest);
-  CHECK_HIP(hipDeviceSynchronize());
-  CHECK_HIP(
-      hipMemcpyAsync(&msg, dest, sizeof(int), hipMemcpyDeviceToHost, NULL));
+  // CHECK_HIP(hipDeviceSynchronize());
+  // CHECK_HIP(
+  //     hipMemcpyAsync(&msg, dest, sizeof(int), hipMemcpyDeviceToHost, NULL));
 
-  std::cout << "\n mype " << rocshmem_my_pe() << " value: " << msg << "\n";
-  rocshmem_free(dest);
+  // std::cout << "\n mype " << rocshmem_my_pe() << " value: " << msg << "\n";
+  // rocshmem_free(dest);
   rocshmem_finalize();
 
   return 0;
