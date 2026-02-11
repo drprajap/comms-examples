@@ -1,0 +1,55 @@
+# MIT License
+#
+# Copyright (c) 2024-2025 Advanced Micro Devices, Inc. All rights reserved.
+
+# Makefile for CU Masking Overlap Example
+
+# Compiler
+HIPCC = hipcc
+
+# Compiler flags
+CXXFLAGS = -std=c++17 -O3 -Wall
+
+# ROCm path
+ROCM_PATH ?= /opt/rocm
+
+# Include paths
+INCLUDES = -I$(ROCM_PATH)/include
+
+# Libraries
+LIBS = -L$(ROCM_PATH)/lib -lamdhip64
+
+# Target executable
+TARGET = cu_masking_overlap
+
+# Source files
+SOURCES = cu_masking_overlap.hip
+
+# Build target
+all: $(TARGET)
+
+$(TARGET): $(SOURCES)
+	@echo "Compiling $(TARGET)..."
+	$(HIPCC) $(CXXFLAGS) $(INCLUDES) $(SOURCES) $(LIBS) -o $(TARGET)
+	@echo "Build complete: $(TARGET)"
+
+# Clean target
+clean:
+	@echo "Cleaning..."
+	rm -f $(TARGET)
+	@echo "Clean complete"
+
+# Run target
+run: $(TARGET)
+	@echo "Running $(TARGET)..."
+	./$(TARGET)
+
+# Help target
+help:
+	@echo "Available targets:"
+	@echo "  all    - Build the executable (default)"
+	@echo "  clean  - Remove built files"
+	@echo "  run    - Build and run the example"
+	@echo "  help   - Show this help message"
+
+.PHONY: all clean run help
